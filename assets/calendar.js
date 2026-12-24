@@ -1,0 +1,8 @@
+{
+const $ = i => document.getElementById(i), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, wait = ms => new Promise(r => setTimeout(r, calm ? 0 : ms));
+const two = n => String(n).padStart(2, 0), iso = d => `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`; { const n = new Date; n.setDate(n.getDate() + ((8 - n.getDay()) % 7 || 7)); $('cS').value = iso(n) }
+const DAYS = { 2: [0, 3], 3: [0, 2, 4], 4: [0, 1, 3, 4], 5: [0, 1, 2, 3, 4] }, JOBS4 = ['Teach', 'Show', 'Prove', 'Offer']; let plan = [];
+function cal() { const v = $('cS').value.split('-').map(Number), t = $('cT').value.split(',').map(x => x.trim()).filter(Boolean); plan = []; if (v.length === 3 && v[0] > 1999) { let i = 0; for (let w = 0; w < 4; w++) for (const k of DAYS[$('cN').value]) { const d = new Date(v[0], v[1] - 1, v[2] + w * 7 + k); plan.push([d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }), JOBS4[i % 4], t.length ? t[(i + (i / 4 | 0)) % t.length] : 'Add a topic']); i++ } } $('cO').replaceChildren(...plan.map(r => { const tr = document.createElement('tr'); r.forEach(x => { const td = document.createElement('td'); td.textContent = x; tr.append(td) }); return tr })); $('cM').textContent = plan.length ? '' : 'Choose a start date.' } $('calTool').addEventListener('input', cal); cal();
+$('cC').onclick = async () => { try { await navigator.clipboard.writeText(['Date\tJob\tTopic', ...plan.map(r => r.join('\t'))].join('\n')); $('cM').textContent = 'Copied. Paste it into Excel or Google Sheets.' } catch { $('cM').textContent = 'Copy was blocked. Select the table and copy it by hand.' } };
+
+}
